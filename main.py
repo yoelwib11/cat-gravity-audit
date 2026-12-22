@@ -11,6 +11,7 @@ LINE = "I didn't knock it over. I conducted a surprise gravity audit, and frankl
 
 def main() -> None:
     assert LINE.strip(), "line must not be only white space"
+    assert "\n" not in LINE, "one line only"
     assert 1 <= len(LINE) <= 280, "line must fit the 280-character gate"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
